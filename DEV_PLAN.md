@@ -46,3 +46,20 @@ Provide reproducible input/output fixtures, CLI and notebooks for signal and noi
 2. Implement the domain-specific functionality and compare against documented references.
 3. Integrate compatible dependency releases with contract tests.
 4. Qualify Linux distribution artifacts and document limitations.
+
+## Implementation sequence and acceptance
+
+Own ET detector geometry, response, channel combinations, instrument noise, seismic/Newtonian coupling and sensitivity curves. Keep inference algorithms outside the instrument library.
+
+Start with contracts and independently runnable synthetic fixtures. Implement model families in isolation; integrate only compatible interfaces. Run scientific reference comparisons separately from software checks.
+
+| Checkpoint | Parent | Work | Acceptance evidence |
+| --- | --- | --- | --- |
+| ETI-01.1 | ETI-01 | Define ET configurations explicitly | Separate triangle and other supported designs, arm lengths, opening angles, channel orientations and approximation domains. Test geometry normalization. |
+| ETI-02.1 | ETI-02 | Implement HF/LF constituent noise budgets | Track PSD versus ASD, noise contributions and assumptions; compare independently verified component and combined curves on matched grids. |
+| ETI-02.2 | ETI-02 | Develop seismic and Newtonian noise models | Separate velocity/displacement spectra, Rayleigh and body-wave coupling, site geometry, detector depth and uncertainty. Test unit conversions and controlled parameter limits. |
+| ETI-03.1 | ETI-03 | Develop network and null response | Implement explicit detector tensors and channel basis matrices. Test signal cancellation only within the model domain, including unequal and correlated detector noise. |
+| ETI-04.1 | ETI-04 | Qualify spectral comparisons and sensitivity | Compare frequency overlap, power/amplitude ratios, interpolation domain and empty bands. Test reference calculation before adding horizon interfaces. |
+| ETI-04.2 | ETI-04 | Separate correlation observables from sensitivity forecasts | Validate complex CSDs and coherence, distinguish instrument response from background overlap normalization; test positive semidefinite covariance and phase. |
+
+Record the exact test command, input/model versions, expected quantities and tolerance rationale in the validation documentation. Mark a checkpoint complete only when its required evidence exists.

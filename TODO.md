@@ -5,3 +5,14 @@
 - [ ] **ETI-03 - Develop detector response and network observables**: Define response functions and channel combinations with documented assumptions.
 - [ ] **ETI-04 - Qualify noise budgets and sensitivity**: Compare reference spectra, covariance properties, channel responses and sensitivity diagnostics.
 - [ ] **ETI-05 - Deliver configurable simulation interfaces**: Provide reproducible input/output fixtures, CLI and notebooks for signal and noise scenarios.
+
+## Implementation checkpoints
+
+Complete these checkpoints within their parent tasks; keep the parent open until its acceptance checks are satisfied.
+
+- [ ] **ETI-01.1 - Define ET configurations explicitly**: Separate triangle and other supported designs, arm lengths, opening angles, channel orientations and approximation domains. Test geometry normalization.
+- [ ] **ETI-02.1 - Implement HF/LF constituent noise budgets**: Track PSD versus ASD, noise contributions and assumptions; compare independently verified component and combined curves on matched grids.
+- [ ] **ETI-02.2 - Develop seismic and Newtonian noise models**: Separate velocity/displacement spectra, Rayleigh and body-wave coupling, site geometry, detector depth and uncertainty. Test unit conversions and controlled parameter limits.
+- [ ] **ETI-03.1 - Develop network and null response**: Implement explicit detector tensors and channel basis matrices. Test signal cancellation only within the model domain, including unequal and correlated detector noise.
+- [ ] **ETI-04.1 - Qualify spectral comparisons and sensitivity**: Compare frequency overlap, power/amplitude ratios, interpolation domain and empty bands. Test reference calculation before adding horizon interfaces.
+- [ ] **ETI-04.2 - Separate correlation observables from sensitivity forecasts**: Validate complex CSDs and coherence, distinguish instrument response from background overlap normalization; test positive semidefinite covariance and phase.

@@ -4,6 +4,10 @@
 
 Einstein Telescope instrument response, noise and sensitivity models.
 
+## Ownership and interface boundaries
+
+Own ET detector geometry, response, channel combinations, instrument noise, seismic/Newtonian coupling and sensitivity curves. Keep inference algorithms outside the instrument library.
+
 ## Working on this repository
 
 - Keep domain responsibilities and interface contracts explicit.
@@ -12,6 +16,22 @@ Einstein Telescope instrument response, noise and sensitivity models.
 - For numerical changes, record reference comparisons and tolerances.
 - For optimization changes, compare elapsed time, peak memory and numerical agreement.
 - Keep dependency releases and contracts compatible with their documented versions.
+
+## Development sequence
+
+1. Select a task and checkpoint in [TODO.md](TODO.md); read its acceptance criteria in [DEV_PLAN.md](DEV_PLAN.md).
+2. Define input/output contracts, units, supported domain, failure states and the smallest independent fixture before implementing behavior.
+3. Keep optional backends independently installable. Compare scientifically meaningful outputs using an independently justified tolerance; record runtime and peak memory for performance changes.
+4. Extend tests for normal, boundary and invalid cases. Distinguish contract fixtures from physical reference results. Update the matching task only when evidence exists.
+
+## Domain priorities
+
+- ETI-01.1: Define ET configurations explicitly.
+- ETI-02.1: Implement HF/LF constituent noise budgets.
+- ETI-02.2: Develop seismic and Newtonian noise models.
+- ETI-03.1: Develop network and null response.
+- ETI-04.1: Qualify spectral comparisons and sensitivity.
+- ETI-04.2: Separate correlation observables from sensitivity forecasts.
 
 ## Checks
 

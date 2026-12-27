@@ -8,7 +8,7 @@ Instrument configurations, channel responses, noise spectra, covariance models a
 
 ## Development status
 
-The scientific requirements and interface design are defined. Model implementations and physical validation are planned.
+A Python reference implements co-located long-wavelength triangle tensors, strain contraction, independent PSD sums and calibrated-channel combinations, and velocity ASD conversion.
 
 ## Technology
 
@@ -24,6 +24,7 @@ Python; optional native kernels. Linux is the target platform. Software releases
 
 ```bash
 python3 scripts/check_specification.py
+PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
 - [Requirements](SPECIFICATIONS.md)

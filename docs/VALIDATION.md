@@ -1,6 +1,6 @@
 # Validation
 
-The scientific requirements and interface design are defined. Model implementations and physical validation are planned.
+A Python reference implements co-located long-wavelength triangle tensors, strain contraction, independent PSD sums and calibrated-channel combinations, and velocity ASD conversion.
 
 | Qualification | Evidence |
 | --- | --- |
@@ -19,3 +19,10 @@ The scientific requirements and interface design are defined. Model implementati
 - ETI-05: Provide reproducible input/output fixtures, CLI and notebooks for signal and noise scenarios.
 
 Scientific results and performance targets are not established by documentation or contract tests alone.
+
+## Implemented numerical reference and current limitations
+
+- ETI-01.1 / ETI-03.1: equilateral triangle only; the cyclic differential-arm tensor convention is tested against an orthogonal Michelson tensor, trace, symmetry, Frobenius norm squared 3/8, rotation and null cancellation to absolute tolerance 1e-14.
+- ETI-02.1 / ETI-02.2: scalar same-unit independent PSD arithmetic and velocity-to-displacement conversion are tested against analytic values. Missing or nonfinite inputs are rejected.
+- Reference: Eq. (4)-(6), [arXiv:2108.05108](https://arxiv.org/abs/2108.05108).
+- Limitations: no finite-arm or baseline propagation model, no site-dependent seismic model, no correlated-noise combination and no HF/LF design curve validation.

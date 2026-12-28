@@ -41,5 +41,11 @@ for normalized synthetic inputs. The expected null noise is the sum
 of all auto and cross powers divided by three, not zero.
 
 No finite-arm, separated-site, HF/LF or physical seismic covariance
-model is implied. ETI-04.2 remains open for coherence and background
-overlap conventions.
+model is implied. The environmental covariance tests below cover coherence and distinguish
+instrument noise from background overlap normalization.
+
+## Environmental driver covariance (ETI-04.2)
+
+On a matched frequency grid, the model uses C = diag(P) + sum_k S_k h_k h_k^H, with independent calibrated strain PSD P, displacement PSD S_k in m^2/Hz and complex strain/m transfer h_k. The resulting CSD is in strain squared per Hz. Tests compare independent direct outer products, signed complex phase and normalized coherence, positive eigenvalues, velocity ASD conversion and unequal channel powers. The direct covariance comparison uses relative tolerance 1e-14 and absolute tolerance 1e-59 for the small synthetic strain powers. In the triangular null channel an antisymmetric driver cancels while an in-phase common driver contributes three times its single-channel power. Both cases are tested against the analytic null noise.
+
+This covariance describes supplied instrumental couplings, not an overlap reduction function (which instead normalizes the gravitational-wave response to a background). No site-dependent transfer, seismic prediction, Newtonian coupling model or SGWB sensitivity forecast is established. ETI-02.2 and ETI-04.1 remain open.

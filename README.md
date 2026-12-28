@@ -47,3 +47,7 @@ tensors or GW-Core complex `SpectralMatrix` objects using
 `triangle_basis_tensors` and `triangle_basis_spectrum`.
 The N channel cancels the co-located long-wavelength tensor signal,
 not unequal or correlated instrumental noise.
+
+### Environmental noise covariance
+
+The optional `et_instrument.environmental_noise` module combines independent calibrated strain PSDs with independent displacement drivers, each with a supplied complex strain-per-metre transfer on the same frequency grid. Use `DisplacementDriver.from_velocity_asd` for positive-frequency velocity ASD inputs. The result is a GW-Core complex spectral matrix in strain units, compatible with the triangular network basis and common coherence diagnostics. Coupling functions must be supplied, not inferred from a site. Instrumental noise covariance is distinct from a gravitational-wave overlap reduction function and does not establish stochastic sensitivity.

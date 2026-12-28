@@ -22,6 +22,6 @@ jobs:
       - name: Install pilot dependencies
         run: |
           python3 -m venv .venv
-          .venv/bin/python -m pip install numpy==1.26.4 scipy==1.13.1 obspy==1.4.2 -e .
+          .venv/bin/python -m pip install setuptools==80.9.0 numpy==1.26.4 scipy==1.13.1 obspy==1.4.2 -e .
       - name: Acquire calibrated measured seismic pilot
         run: .venv/bin/python scripts/homestake_pilot.py "${RUNNER_TEMP}/homestake"

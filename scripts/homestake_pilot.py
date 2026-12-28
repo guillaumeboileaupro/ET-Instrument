@@ -18,12 +18,12 @@ from et_instrument.newtonian_reference import body_wave_strain_csd
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("--start", default="2015-03-15T00:00:00")
+    parser.add_argument("--start", default="2015-04-15T00:00:00")
     args = parser.parse_args()
     start = UTCDateTime(args.start)
     end = start + 3600
-    if not UTCDateTime("2015-03-01") <= start < end <= UTCDateTime("2017-01-01"):
-        parser.error("pilot must lie within the published campaign")
+    if not UTCDateTime("2015-03-26") <= start < end <= UTCDateTime("2017-01-01"):
+        parser.error("pilot must lie within the overlapping station metadata epochs")
     args.directory.mkdir(parents=True, exist_ok=True)
     client = Client("https://service.earthscope.org", timeout=120)
     data = {}

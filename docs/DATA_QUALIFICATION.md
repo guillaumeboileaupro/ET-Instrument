@@ -11,3 +11,5 @@
 For the cyclic, co-located 60-degree triangle, the long-wavelength isotropic SGWB CSD is S0(f) Omega(f) Gamma, with S0=9 H0^2/(40 pi^2 f^3), Gamma_ii=1, Gamma_ij=-1/2. This removes arbitrary observable-power rescaling and is distinct from seismic CSD. It does not cover finite-arm or separated-site response.
 
 **Status:** analytic reference operators only; no calibrated site time series have been processed. The acquisition pilot and physical reference comparisons remain open.
+
+The [D2000](https://ds.iris.edu/mda/X6/D2000/?endtime=2016-12-31T23%3A59%3A59&starttime=2015-03-25T00%3A00%3A00) and [E2000](https://ds.iris.edu/mda/X6/E2000/?endtime=2016-12-31T23%3A59%3A59&starttime=2015-03-25T00%3A00%3A00) station metadata confirm deployment on 2015-03-25 and 100 Hz HHE/HHN channels, with an E2000 horizontal response epoch change on 2015-04-01. The first proposed pilot (March 15) returned FDSN HTTP 204 because it predated deployment. The corrected pilot selects April 15 and verifies the actual response epoch and continuous samples; waveform availability is not inferred from station metadata.

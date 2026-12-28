@@ -26,3 +26,9 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 - ETI-04.2: Complex covariance, coherence, positive semidefiniteness and null noise have independent analytic tests for supplied displacement-to-strain couplings. See [validation](docs/VALIDATION.md). Site-specific physical models and sensitivity forecasts remain open.
 
 - Implemented published single-mass body-wave and Rayleigh velocity-CSD operators and physically normalized long-wavelength ET SGWB covariance; actual calibration and site reference comparison remain open.
+
+## Observation and spectral qualification checkpoints
+
+- [x] Implement checksum-verified external design-curve loading with explicit strain ASD/PSD convention, selected columns and no extrapolation; verify conversion and domain on a numerical unit test (`tests/test_design_curve.py`).
+- [ ] Obtain and verify the historical ET-D 2011 xylophone reference for reproduction of [arXiv:2205.00416](https://arxiv.org/abs/2205.00416). Independently identify the current [ET2026a](https://gitlab.et-gw.eu/pub/et-sensitivity-curves) geometry and per-interferometer calibration. Keep both versions distinct.
+- [ ] Generate short independent X/Y/Z strain records on a declared FFT band; compare individual periodograms, ensemble auto/CSD and normalized null channel. Qualify separately the environmental velocity-to-strain coupling using [arXiv:2206.06809](https://arxiv.org/abs/2206.06809); measured seismometer velocity is not ET strain.

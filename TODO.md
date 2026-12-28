@@ -40,3 +40,11 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 32 independent records, 16,384 samples/channel at 256 Hz, 64 s, 393,216 bytes per three-channel strain record. Mean ensemble periodogram/model ratios for ET1/ET2/ET3/N were 1.000738, 1.004710, 1.002662, 1.001732. Normalized mean ET1/ET2 cross-power: -0.000658 + 0.000434 i. Discrete mean-square closure was checked for each record. This is a noise-only internal-consistency experiment, not full ET-D reproduction or current design validation.
 
 Run `python -m pip install -r requirements-pilot.txt -e ".[spectral]"` and `python scripts/strain_noise_pilot.py /path/to/ET-0000A-18.txt`. The external source file and generated time series are not included.
+
+### Next ET geometry and noise qualification
+
+- [x] **ETI-05.1a**: Short independent historical ET-D mirror noise realization pilot, including complex CSD and normalized null; this covers internal spectral normalization only, with source identity limits above.
+- [ ] **ETI-01.2 / ETI-03.2**: Implement and independently test finite-arm and physically separated vertex/beam-splitter response for an explicitly sourced ET geometry. Recover the co-located limit and quantify complex null-channel response versus frequency and direction. Keep ET2026a alternative designs separately identified.
+- [ ] **ETI-02.3**: Assemble calibrated full complex detector covariance from separately identified environmental witness channels, per-test-mass coupling and geometry; validate phases, units and PSD admissibility using independent signal/noise fixtures. Single-mass coupling is not a site covariance.
+- [ ] **ETI-04.3**: Cross-check response-normalized SGWB CSD with the conventions of arXiv:2205.00416v3 Eq. 5 and arXiv:2206.06809; pass zero-signal, long-wavelength and non-identical covariance tests. Do not mix normalized ORF and physical response.
+- [ ] **ETI-05.1b**: Make calibrated strain ensembles available through GW-Core provenance metadata, with curve/source identities, channel and geometry version, band and segment window. Supply distinct noise-only, signal-only and mixed inputs for ET-Classical; separate illustrative correlation experiments from measured site evidence.

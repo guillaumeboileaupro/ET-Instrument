@@ -9,15 +9,67 @@ import json
 from pathlib import Path
 
 import numpy as np
-from scipy.signal import csd
+from scipy.signal import csd, periodogram
 from obspy import UTCDateTime
 from obspy.clients.fdsn import Client
 from et_instrument.newtonian_reference import body_wave_strain_csd
 
 
+def export_periodograms(data, rate, output, evidence, start):
+    """Export every native bin of each calibrated, unaveraged time series."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    output.mkdir(parents=True, exist_ok=True)
+    fig, axes = plt.subplots(2, 2, figsize=(11, 8), sharex=True, sharey=True,
+                             constrained_layout=True)
+    arrays = {}
+    checks = {}
+    for ax, ((station, direction), velocity) in zip(axes.flat, data.items()):
+        n = len(velocity)
+        f, power = periodogram(velocity, fs=rate, window="boxcar", detrend="constant",
+                               return_onesided=True, scaling="density", nfft=n)
+        df = rate/n
+        variance = float(np.var(velocity))
+        integrated = float(np.sum(power)*df)
+        if not np.isclose(variance, integrated, rtol=2e-10, atol=0):
+            raise ValueError("Parseval failed")
+        if f.size != n//2+1 or not np.isfinite(power).all() or np.any(power < 0):
+            raise ValueError("invalid periodogram")
+        key = f"{station}_{direction}"
+        arrays[f"periodogram_{key}"] = power
+        arrays[f"velocity_{key}"] = velocity
+        checks[key] = {"variance": variance, "integral": integrated}
+        mask = (f >= 0.2) & (f <= 40) & (power > 0)
+        ax.plot(f[mask], power[mask], marker=",", linestyle="None", color="#1565a9", alpha=0.28)
+        ax.set(xscale="log", yscale="log", title=f"{station} / {direction}")
+        ax.grid(True, which="major", alpha=0.2)
+    for ax in axes[-1]:
+        ax.set_xlabel("Frequency [Hz]")
+    for ax in axes[:,0]:
+        ax.set_ylabel("I(f) [(m/s)²/Hz]")
+    axes[0,0].set_xlim(0.2,40)
+    fig.suptitle(f"Homestake X6 | calibrated velocity | {start} | one hour\n"
+                 f"N = {n:,} per channel, fs = {rate:g} Hz | rectangular, mean removed")
+    fig.savefig(output/"homestake_periodograms.png", dpi=150)
+    plt.close(fig)
+    np.savez(output/"homestake_periodograms.npz", frequency_hz=f, **arrays)
+    (output/"metadata.json").write_text(json.dumps({
+        "source_doi": "10.7914/SN/X6_2014", "start_utc": str(start),
+        "sample_count": n, "sample_rate_hz": rate, "frequency_bins": n//2+1, "df_hz": df,
+        "units": "(m/s)^2/Hz", "channels": evidence, "parseval": checks,
+        "estimator": "one-sided full-record rectangular periodogram; mean removed; no averaging or zero padding",
+        "plot_band_hz": [0.2,40], "physics_qualified": False,
+        "limitation": "One-hour pilot; calibration taper affects endpoints. Not an ET strain or design sensitivity."
+    }, indent=2)+"\n")
+    print(json.dumps(checks))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--periodogram-output", type=Path)
     parser.add_argument("--start", default="2015-04-15T00:00:00")
     args = parser.parse_args()
     start = UTCDateTime(args.start)
@@ -64,6 +116,8 @@ def main():
                              "samples": trace.stats.npts, "unit": "m/s",
                              "waveform_sha256": hashlib.sha256(raw.read_bytes()).hexdigest(),
                              "stationxml_sha256": hashlib.sha256(xml.read_bytes()).hexdigest()})
+    if args.periodogram_output is not None:
+        export_periodograms(data, rate, args.periodogram_output, evidence, start)
     spectra = []
     for direction in ("N", "E"):
         f, spectrum = csd(data[("E2000", direction)], data[("D2000", direction)],

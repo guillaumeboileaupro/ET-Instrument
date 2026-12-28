@@ -24,3 +24,5 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 - ETI-03.1: Complex covariance transformation verified in the explicit channel basis. See `tests/test_network_basis.py` and [validation](docs/VALIDATION.md).
 
 - ETI-04.2: Complex covariance, coherence, positive semidefiniteness and null noise have independent analytic tests for supplied displacement-to-strain couplings. See [validation](docs/VALIDATION.md). Site-specific physical models and sensitivity forecasts remain open.
+
+- Implemented published single-mass body-wave and Rayleigh velocity-CSD operators and physically normalized long-wavelength ET SGWB covariance; actual calibration and site reference comparison remain open.

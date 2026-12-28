@@ -1,11 +1,6 @@
 name: Homestake reference data pilot
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/homestake_pilot.py
-      - .github/workflows/reference-data.yml
 permissions:
   contents: read
 jobs:

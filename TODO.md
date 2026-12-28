@@ -26,3 +26,17 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 - ETI-04.2: Complex covariance, coherence, positive semidefiniteness and null noise have independent analytic tests for supplied displacement-to-strain couplings. See [validation](docs/VALIDATION.md). Site-specific physical models and sensitivity forecasts remain open.
 
 - Implemented published single-mass body-wave and Rayleigh velocity-CSD operators and physically normalized long-wavelength ET SGWB covariance; actual calibration and site reference comparison remain open.
+
+## Observation and spectral qualification checkpoints
+
+- [x] Implement checksum-verified external design-curve loading with explicit strain ASD/PSD convention, selected columns and no extrapolation; verify conversion and domain on a numerical unit test (`tests/test_design_curve.py`).
+- [ ] Obtain and verify the historical ET-D 2011 xylophone reference for reproduction of [arXiv:2205.00416](https://arxiv.org/abs/2205.00416). Independently identify the current [ET2026a](https://gitlab.et-gw.eu/pub/et-sensitivity-curves) geometry and per-interferometer calibration. Keep both versions distinct.
+- [ ] Generate short independent X/Y/Z strain records on a declared FFT band; compare individual periodograms, ensemble auto/CSD and normalized null channel. Qualify separately the environmental velocity-to-strain coupling using [arXiv:2206.06809](https://arxiv.org/abs/2206.06809); measured seismometer velocity is not ET strain.
+
+### First bounded ET strain experiment
+
+`scripts/strain_noise_pilot.py` uses the external combined LF/HF ASD column of the historical ET-D curve. The 3,000 frequency/ASD pairs in [gwfast ET-0000A-18](https://github.com/CosmoStatGW/gwfast/blob/master/psds/ET-0000A-18.txt) (SHA-256 `6060d0c500108841f25bc4d16feb47eaca791597e1d0dfb7752531dbe5f74736`) equal the first/last columns of [kuibit ETD.dat](https://github.com/Sbozzolo/kuibit/blob/master/kuibit/data/ETD.dat). The original ET archive could not be retrieved; the mirror documentation and file header have differing archive identifiers. No original-source verification is claimed. The curve is used without additional geometry scaling, with explicit log-linear PSD interpolation and a 3-100 Hz band.
+
+32 independent records, 16,384 samples/channel at 256 Hz, 64 s, 393,216 bytes per three-channel strain record. Mean ensemble periodogram/model ratios for ET1/ET2/ET3/N were 1.000738, 1.004710, 1.002662, 1.001732. Normalized mean ET1/ET2 cross-power: -0.000658 + 0.000434 i. Discrete mean-square closure was checked for each record. This is a noise-only internal-consistency experiment, not full ET-D reproduction or current design validation.
+
+Run `python -m pip install -r requirements-pilot.txt -e ".[spectral]"` and `python scripts/strain_noise_pilot.py /path/to/ET-0000A-18.txt`. The external source file and generated time series are not included.

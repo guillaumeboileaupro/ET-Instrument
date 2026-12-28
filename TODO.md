@@ -13,10 +13,12 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 - [ ] **ETI-01.1 - Define ET configurations explicitly**: Separate triangle and other supported designs, arm lengths, opening angles, channel orientations and approximation domains. Test geometry normalization.
 - [ ] **ETI-02.1 - Implement HF/LF constituent noise budgets**: Track PSD versus ASD, noise contributions and assumptions; compare independently verified component and combined curves on matched grids.
 - [ ] **ETI-02.2 - Develop seismic and Newtonian noise models**: Separate velocity/displacement spectra, Rayleigh and body-wave coupling, site geometry, detector depth and uncertainty. Test unit conversions and controlled parameter limits.
-- [ ] **ETI-03.1 - Develop network and null response**: Implement explicit detector tensors and channel basis matrices. Test signal cancellation only within the model domain, including unequal and correlated detector noise.
+- [x] **ETI-03.1 - Develop network and null response**: Implement explicit detector tensors and channel basis matrices. Test signal cancellation only within the model domain, including unequal and correlated detector noise.
 - [ ] **ETI-04.1 - Qualify spectral comparisons and sensitivity**: Compare frequency overlap, power/amplitude ratios, interpolation domain and empty bands. Test reference calculation before adding horizon interfaces.
 - [ ] **ETI-04.2 - Separate correlation observables from sensitivity forecasts**: Validate complex CSDs and coherence, distinguish instrument response from background overlap normalization; test positive semidefinite covariance and phase.
 
 ## Current implementation evidence
 
 - ETI-01.1, ETI-02.1, ETI-02.2, ETI-03.1: A Python reference implements co-located long-wavelength triangle tensors, strain contraction, independent PSD sums and calibrated-channel combinations, and velocity ASD conversion. See [validation](docs/VALIDATION.md). Checkpoints remain open for the outstanding acceptance criteria.
+
+- ETI-03.1: Complex covariance transformation verified in the explicit channel basis. See `tests/test_network_basis.py` and [validation](docs/VALIDATION.md).

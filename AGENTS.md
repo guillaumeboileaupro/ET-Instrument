@@ -37,7 +37,8 @@ Own ET detector geometry, response, channel combinations, instrument noise, seis
 
 ```bash
 python3 scripts/check_specification.py
-PYTHONPATH=src python3 -m unittest discover -s tests -v
+python3 -m pip install -r requirements-test.txt -e ".[spectral]"
+python3 -m unittest discover -s tests -v
 ```
 
 See [requirements](SPECIFICATIONS.md), [architecture](ARCHITECTURE.md) and [validation](docs/VALIDATION.md).

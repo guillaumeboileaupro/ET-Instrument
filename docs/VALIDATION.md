@@ -25,4 +25,21 @@ Scientific results and performance targets are not established by documentation 
 - ETI-01.1 / ETI-03.1: equilateral triangle only; the cyclic differential-arm tensor convention is tested against an orthogonal Michelson tensor, trace, symmetry, Frobenius norm squared 3/8, rotation and null cancellation to absolute tolerance 1e-14.
 - ETI-02.1 / ETI-02.2: scalar same-unit independent PSD arithmetic and velocity-to-displacement conversion are tested against analytic values. Missing or nonfinite inputs are rejected.
 - Reference: Eq. (4)-(6), [arXiv:2108.05108](https://arxiv.org/abs/2108.05108).
-- Limitations: no finite-arm or baseline propagation model, no site-dependent seismic model, no correlated-noise combination and no HF/LF design curve validation.
+- Limitations: no finite-arm or baseline propagation model, no site-dependent seismic model, no HF/LF design curve validation or qualified site-noise predictions.
+
+## Triangular network basis (ETI-03.1)
+
+`network_basis` defines D12=(ET1-ET2)/sqrt(2),
+D123=(ET1+ET2-2ET3)/sqrt(6), N=(ET1+ET2+ET3)/sqrt(3).
+The corresponding detector tensors and full complex spectral matrix
+are transformed using the common GW-Core contract. Tests verify
+orthonormality and rotated tensor null cancellation (absolute tolerance
+1e-14), unequal complex correlated noise, and the null PSD before and
+after adding a co-located long-wavelength tensor signal. The spectral
+comparison uses 1e-12 relative tolerance and 1e-15 absolute tolerance
+for normalized synthetic inputs. The expected null noise is the sum
+of all auto and cross powers divided by three, not zero.
+
+No finite-arm, separated-site, HF/LF or physical seismic covariance
+model is implied. ETI-04.2 remains open for coherence and background
+overlap conventions.

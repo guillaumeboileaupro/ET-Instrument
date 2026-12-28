@@ -18,13 +18,14 @@ Python; optional native kernels. Linux is the target platform. Software releases
 
 | Repository | Integration role |
 | --- | --- |
-| [GW-Core](https://github.com/guillaumeboileaupro/GW-Core) | Planned required integration dependency |
+| [GW-Core](https://github.com/guillaumeboileaupro/GW-Core) | Spectral integration (optional extra) |
 
 ## Development
 
 ```bash
 python3 scripts/check_specification.py
-PYTHONPATH=src python3 -m unittest discover -s tests -v
+python3 -m pip install -r requirements-test.txt -e ".[spectral]"
+python3 -m unittest discover -s tests -v
 ```
 
 - [Requirements](SPECIFICATIONS.md)
@@ -37,3 +38,12 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 ## Licence
 
 GPL-3.0-only. See [LICENSE](LICENSE).
+
+### Triangular network covariance
+
+`et_instrument.network_basis` provides the orthonormal D12, D123, N
+basis for ordered cyclic ET1, ET2, ET3 channels. Transform detector
+tensors or GW-Core complex `SpectralMatrix` objects using
+`triangle_basis_tensors` and `triangle_basis_spectrum`.
+The N channel cancels the co-located long-wavelength tensor signal,
+not unequal or correlated instrumental noise.

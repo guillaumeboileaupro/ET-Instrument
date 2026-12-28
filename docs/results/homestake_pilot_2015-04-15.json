@@ -1,0 +1,81 @@
+{
+  "network": "X6",
+  "start_utc": "2015-04-15T00:00:00.000000Z",
+  "end_exclusive_utc": "2015-04-15T01:00:00.000000Z",
+  "channels": [
+    {
+      "id": "X6.D2000..HHN",
+      "direction": "N",
+      "rate_hz": 100,
+      "samples": 360000,
+      "unit": "m/s",
+      "waveform_sha256": "0eb38961557715411b3929869fd34b6c96cf59d59aa5f7de731a9fc1e30b0638",
+      "stationxml_sha256": "66ccbc2f703e680f9c25ea99b35d63a9fc4e72ddb9046071a86d4f59afbd3b27"
+    },
+    {
+      "id": "X6.D2000..HHE",
+      "direction": "E",
+      "rate_hz": 100,
+      "samples": 360000,
+      "unit": "m/s",
+      "waveform_sha256": "5b041970191c5e95dc544313583f20a8f5663834ca539e537924c463f16fa1ad",
+      "stationxml_sha256": "66ccbc2f703e680f9c25ea99b35d63a9fc4e72ddb9046071a86d4f59afbd3b27"
+    },
+    {
+      "id": "X6.E2000..HHN",
+      "direction": "N",
+      "rate_hz": 100,
+      "samples": 360000,
+      "unit": "m/s",
+      "waveform_sha256": "7e742d4399749fc52122c919d74750e7d45e03c75921834e344bba65e7096c83",
+      "stationxml_sha256": "16a061968217f639559ab12ff26d93268c9dfe1be63b9c4e20de1a3786d17231"
+    },
+    {
+      "id": "X6.E2000..HHE",
+      "direction": "E",
+      "rate_hz": 100,
+      "samples": 360000,
+      "unit": "m/s",
+      "waveform_sha256": "b4470e94de6f3e57f1d40eb37acb667fb968a1f2952a432877ef28b3a8d32a75",
+      "stationxml_sha256": "16a061968217f639559ab12ff26d93268c9dfe1be63b9c4e20de1a3786d17231"
+    }
+  ],
+  "segment_seconds": 100,
+  "segments": 36,
+  "prefilter_hz": [
+    0.1,
+    0.2,
+    40,
+    45
+  ],
+  "csd_convention": "D2000 conj(E2000)",
+  "velocity_csd_unit": "(m/s)^2/Hz",
+  "strain_csd_unit": "1/Hz",
+  "selected_bins": [
+    {
+      "frequency_hz": 3,
+      "velocity_csd_real": 1.18352588717999e-18,
+      "velocity_csd_imag": -5.081052926643553e-19,
+      "single_mass_strain_csd_real": 3.2337448305529816e-46,
+      "single_mass_strain_csd_imag": -1.3882948242433241e-46
+    },
+    {
+      "frequency_hz": 10,
+      "velocity_csd_real": 4.924526679939119e-20,
+      "velocity_csd_imag": 3.085793648175003e-19,
+      "single_mass_strain_csd_real": 9.808893265286795e-51,
+      "single_mass_strain_csd_imag": 6.146422286014045e-50
+    },
+    {
+      "frequency_hz": 30,
+      "velocity_csd_real": -2.2443611307968415e-21,
+      "velocity_csd_imag": 7.947585844260836e-23,
+      "single_mass_strain_csd_real": -6.132262321613745e-55,
+      "single_mass_strain_csd_imag": 2.1715168985861e-56
+    }
+  ],
+  "physics_qualified": false,
+  "source_doi": "10.7914/SN/X6_2014",
+  "workflow_run": "https://github.com/guillaumeboileaupro/ET-Instrument/actions/runs/52362272502",
+  "limitation": "One hour; no campaign percentiles or full ET covariance. Response removal taper affects edge segments; the pilot is not a scientific acceptance dataset."
+}

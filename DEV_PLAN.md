@@ -63,3 +63,12 @@ Start with contracts and independently runnable synthetic fixtures. Implement mo
 | ETI-04.2 | ETI-04 | Separate correlation observables from sensitivity forecasts | Validate complex CSDs and coherence, distinguish instrument response from background overlap normalization; test positive semidefinite covariance and phase. |
 
 Record the exact test command, input/model versions, expected quantities and tolerance rationale in the validation documentation. Mark a checkpoint complete only when its required evidence exists.
+
+## Next cross-repository qualification gate
+
+Execute the new domain-specific milestones listed in TODO.md in their
+declared dependency order. Require numerical reference comparisons,
+explicit observation/calibration/geometry metadata, and independent
+simulation realizations before closing a parent milestone. Do not
+treat the deterministic harmonic or illustrative correlated-noise
+pilot as a qualified broadband astrophysical dataset.

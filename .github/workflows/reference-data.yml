@@ -1,11 +1,17 @@
 name: Homestake reference data pilot
 on:
   workflow_dispatch:
-  push:
-    branches: [main, 'reference/native-periodograms']
-    paths:
-      - scripts/homestake_pilot.py
-      - .github/workflows/reference-data.yml
+    inputs:
+      sample_count:
+        description: "Number of contiguous input samples per channel"
+        required: true
+        type: choice
+        default: "60000"
+        options:
+          - "10000"
+          - "60000"
+          - "180000"
+          - "360000"
 permissions:
   contents: read
 jobs:
@@ -24,7 +30,7 @@ jobs:
           python3 -m venv .venv
           .venv/bin/python -m pip install setuptools==80.9.0 numpy==1.26.4 scipy==1.13.1 obspy==1.4.2 matplotlib==3.10.3 -e .
       - name: Acquire calibrated measured seismic pilot
-        run: .venv/bin/python scripts/homestake_pilot.py "${RUNNER_TEMP}/homestake" --periodogram-output "${RUNNER_TEMP}/periodograms"
+        run: .venv/bin/python scripts/homestake_pilot.py "${RUNNER_TEMP}/homestake" --periodogram-output "${RUNNER_TEMP}/periodograms" --periodogram-samples "${{ inputs.sample_count }}"
       - name: Preserve periodogram figures
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -33,11 +39,11 @@ jobs:
             ${{ runner.temp }}/periodograms/*.png
             ${{ runner.temp }}/periodograms/metadata.json
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
       - name: Preserve periodograms and calibrated velocity time series
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: homestake-periodogram-data
           path: ${{ runner.temp }}/periodograms/*.npz
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7

@@ -77,3 +77,9 @@ compare direct dense covariance contraction, native/reference phases, PSD
 and domain/shape rejections. STL/Python list conversion is not zero-copy.
 This is a bounded conditional physical-model adapter, not calibrated ET
 environmental noise or a full finite-arm site geometry qualification.
+
+## Static finite-arm response qualification
+
+See [finite-arm validation](FINITE_ARM_VALIDATION.md) for the ideal bare
+Michelson model, its direct path-integral oracle, physical strain response
+and normalized overlap conventions, and bounded scientific acceptance.

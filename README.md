@@ -65,3 +65,23 @@ ctest --test-dir build/native --output-on-failure
 ```
 
 For the explicit Python adapter, install `pybind11==2.13.6`, configure additionally with `-DET_BUILD_PYTHON=ON -Dpybind11_DIR="$(python -m pybind11 --cmakedir)"`, then add `build/native` to `PYTHONPATH`. Import `et_instrument.native_newtonian`; no automatic Python fallback. See [qualification](docs/VALIDATION.md).
+
+### Static finite-arm response (Rust)
+
+Install the pinned spectral stack and independent native extension:
+```bash
+python -m pip install -r requirements-test.txt -e ".[spectral]" ./native/python
+```
+```python
+from gw_core.sky import gauss_legendre_sky
+from et_instrument.finite_arm import historical_triangle, isotropic_response
+
+geometry = historical_triangle()
+sky = gauss_legendre_sky(24, 48, frame_id=geometry.frame_id)
+response = isotropic_response(geometry, [1., 10., 100., 1000.], sky,
+                              basis="null", workers=4)
+print(response.channels, response.values[:, 2, 2].real)
+```
+The returned dimensionless response is not a strain PSD or a design sensitivity
+curve. The historical ideal bare-Michelson geometry is separate from ET optical
+and site calibration. See [finite-arm validation](docs/FINITE_ARM_VALIDATION.md).

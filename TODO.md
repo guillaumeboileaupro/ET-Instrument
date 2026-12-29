@@ -61,3 +61,9 @@ Run `python -m pip install -r requirements-pilot.txt -e ".[spectral]"` and `pyth
 - [x] **ETI-02.3a - Conditional coherent witness covariance**: C++20 mode projection through common body/Rayleigh reference power transfer, physically calibrated velocity factors and explicitly supplied dimensionless complex witness geometry; test signed phase, zero/cancellation, PSD and independent Python matrix-contraction parity. Distinct test-mass transfer functions, calibrated site witness factors and independently validated actual geometry remain open.
 
 Evidence: [CI 52483203590](https://github.com/guillaumeboileaupro/ET-Instrument/actions/runs/52483203590), standalone C++ test and 23 Python/native tests passed, including explicit coherent cancellation, independent covariance contraction and native/Python model parity. [ET-Classical #7](https://github.com/guillaumeboileaupro/ET-Classical/pull/7) consumes this C++ model. The site covariance checkpoint remains open.
+
+### Finite-arm geometric response
+
+- [ ] **ETI-01.2a / ETI-03.2a**: Qualify the Rust bare-Michelson round-trip model on the explicit historical ideal triangle and unequal-arm fixtures. Shared GW-Core sky/frame, physical total-strain response and distinct normalized overlap; verify direct path integrals, angular refinement, cyclic low-frequency limit, direct null leakage, translation and polarization invariance, worker parity and bounded numeric output.
+- [ ] **ETI-03.2b**: Independently qualify actual optical cavity, readout/calibration and site geometry for each historical/current ET configuration. Do not equate ideal fractional-arm light-time response with calibrated ET HF/LF data.
+- [ ] **ETI-03.2c / ETI-04.3a**: Use the finite-arm physical response and pinned GW-Cosmology total-strain model in ET-Cosmology, without using the normalized ORF as a detector power transfer. Measure signal-only and mixed CSD, including direct null-channel power.

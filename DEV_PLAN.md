@@ -85,3 +85,18 @@ Port calibrated response and complex environmental/noise covariance to Rust, wit
 4. Measure parallel scaling, memory, deterministic CPU behavior and supported GPU/HPC execution through GW-Compute; preserve Linux-only qualification.
 
 Python-only implementation is not production completion.
+
+### ETI-01.2a / ETI-03.2a: bounded finite-arm geometric response
+
+Use explicit per-Michelson Cartesian beam splitter and two end mirror
+positions, a common frame and design identity. Adopt h(t-k.x/c) and the
+first-minus-second differential fractional round-trip light-time observable.
+Implement analytic transfer in Rust, validate against independent quadrature
+along the outbound and inbound photon segments, including unequal arms and
+nearly parallel GW propagation. Consume pinned GW-Core sky weights and
+GW-Constants c; maintain a separate dimensionless physical response and a
+fixed low-frequency normalized overlap. Accumulate the null amplitude before
+squaring to avoid cancellation of CSD entries. Require native/Python
+parity, 24x48 to 48x96 sky refinement, deterministic frequency-parallel CPU
+execution and numeric output budget. Record the bounded 0-10 kHz pilot.
+The historical ideal triangle does not establish current optical calibration.

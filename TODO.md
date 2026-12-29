@@ -55,3 +55,5 @@ Run `python -m pip install -r requirements-pilot.txt -e ".[spectral]"` and `pyth
 - [ ] **Constants and configuration gate**: Audit all physical literals and consume versioned GW-Constants where applicable; retain explicit configuration, reference fixtures and historical parameter sets; test unit and binary64 parity.
 
 - [x] Replace audited production physical literals with GW-Constants 9fe32be; unchanged nominal model choices and independent test values. Verify remaining literals as model inputs or dedicated reference cases.
+
+- [ ] **Native ET reference-model checkpoint**: Separate standalone C++20 body-wave and Rayleigh single-mass complex velocity-to-strain couplings and co-located SGWB matrix, with explicit pybind11 adapter and GW-Constants header. Require independent normalization/invalid-domain tests and native/Python parity. Full site covariance, physically separated finite-arm response, Rust orchestration, GPU and distributed qualification remain open.

@@ -53,3 +53,15 @@ not unequal or correlated instrumental noise.
 ### Environmental noise covariance
 
 The optional `et_instrument.environmental_noise` module combines independent calibrated strain PSDs with independent displacement drivers, each with a supplied complex strain-per-metre transfer on the same frequency grid. Use `DisplacementDriver.from_velocity_asd` for positive-frequency velocity ASD inputs. The result is a GW-Core complex spectral matrix in strain units, compatible with the triangular network basis and common coherence diagnostics. Coupling functions must be supplied, not inferred from a site. Instrumental noise covariance is distinct from a gravitational-wave overlap reduction function and does not establish stochastic sensitivity.
+
+### C++20 reference kernels
+
+Build standalone with CMake, GCC/Clang, and an exact checkout of GW-Constants at `9fe32be3d39e883388903c8738179a75d7972c1c`:
+
+```bash
+cmake -S native/cpp -B build/native -DCMAKE_BUILD_TYPE=Release -DGW_CONSTANTS_ROOT=/path/to/GW-Constants
+cmake --build build/native
+ctest --test-dir build/native --output-on-failure
+```
+
+For the explicit Python adapter, install `pybind11==2.13.6`, configure additionally with `-DET_BUILD_PYTHON=ON -Dpybind11_DIR="$(python -m pybind11 --cmakedir)"`, then add `build/native` to `PYTHONPATH`. Import `et_instrument.native_newtonian`; no automatic Python fallback. See [qualification](docs/VALIDATION.md).

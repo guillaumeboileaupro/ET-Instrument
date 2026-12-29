@@ -48,3 +48,10 @@ Run `python -m pip install -r requirements-pilot.txt -e ".[spectral]"` and `pyth
 - [ ] **ETI-02.3**: Assemble calibrated full complex detector covariance from separately identified environmental witness channels, per-test-mass coupling and geometry; validate phases, units and PSD admissibility using independent signal/noise fixtures. Single-mass coupling is not a site covariance.
 - [ ] **ETI-04.3**: Cross-check response-normalized SGWB CSD with the conventions of arXiv:2205.00416v3 Eq. 5 and arXiv:2206.06809; pass zero-signal, long-wavelength and non-identical covariance tests. Do not mix normalized ORF and physical response.
 - [ ] **ETI-05.1b**: Make calibrated strain ensembles available through GW-Core provenance metadata, with curve/source identities, channel and geometry version, band and segment window. Supply distinct noise-only, signal-only and mixed inputs for ET-Classical; separate illustrative correlation experiments from measured site evidence.
+
+## Native-first architecture correction
+
+- [ ] **Native production gate**: Port calibrated response and complex environmental/noise covariance to Rust, with independent C++ scientific/GPU kernels when needed. Preserve explicit site, geometry and reference-design metadata; no nominal-design substitutions. Record owned native API, shared data schema, independent scientific parity, Linux build, parallel CPU and bounded-memory measurements. Qualify CUDA/ROCm and distributed execution by workload; do not close this gate on documentation or Python-only tests.
+- [ ] **Constants and configuration gate**: Audit all physical literals and consume versioned GW-Constants where applicable; retain explicit configuration, reference fixtures and historical parameter sets; test unit and binary64 parity.
+
+- [x] Replace audited production physical literals with GW-Constants 9fe32be; unchanged nominal model choices and independent test values. Verify remaining literals as model inputs or dedicated reference cases.

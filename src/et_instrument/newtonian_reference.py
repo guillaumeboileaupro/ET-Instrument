@@ -5,7 +5,7 @@ One-sided calibrated complex CSDs; not a full site-specific ET covariance.
 """
 import numpy as np
 
-G = 6.67430e-11
+from gw_constants import G_M3_KG_S2 as G, ET_TRIANGLE_2020_ARM_M
 
 
 def _inputs(frequency_hz, velocity_csd):
@@ -18,7 +18,7 @@ def _inputs(frequency_hz, velocity_csd):
 
 
 def body_wave_strain_csd(frequency_hz, velocity_csd, *, density_kg_m3=2800.,
-                         p_fraction=1/3, arm_length_m=10000.):
+                         p_fraction=1/3, arm_length_m=ET_TRIANGLE_2020_ARM_M):
     """Eq. 6, single test-mass coupling. Velocity CSD in (m/s)^2/Hz.
 
     Preserve signed complex CSD; converting velocity to displacement adds
@@ -58,7 +58,7 @@ def isotropic_triangle_sgwb_csd(frequency_hz, omega_gw, *, hubble_s_inv):
 
 
 def rayleigh_strain_csd(frequency_hz, vertical_velocity_csd, *, depth_m,
-                        density_kg_m3=2800., arm_length_m=10000., gamma=0.87):
+                        density_kg_m3=2800., arm_length_m=ET_TRIANGLE_2020_ARM_M, gamma=0.87):
     """Eqs. 1-5, single mass, published Terziet half-space velocity model.
 
     Vertical velocity CSD in (m/s)^2/Hz; published v_R fit is 1-100 Hz.

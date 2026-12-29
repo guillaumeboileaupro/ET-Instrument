@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "et_instrument/newtonian.hpp"
+#include "et_instrument/witness_covariance.hpp"
 #include <cmath>
 #include <iostream>
 #include <numbers>
@@ -39,5 +40,16 @@ int main() {
     rejects([&]{body_wave({2.,1.},{c,c},2800.,.5,10000.);});
     rejects([&]{rayleigh({.5},{c},0.,2800.,10000.,.87);});
     rejects([&]{isotropic_triangle({10.},{-1.},2.2e-18);});
+    // Two witness rows, one shared mode. The supplied projection preserves
+    // complex phase, coherent cancellation and cross-spectrum sign.
+    const FrequencyRows b{{{1.},{Complex(0.,2.)}}};
+    const FrequencyRows w{{{1.,0.},{0.,1.},{1.,Complex(0.,.5)}}};
+    const double gain=body_wave({1.},{1.},2800.,1./3.,10000.)[0].real();
+    const auto full=body_wave_network({1.},b,w,2800.,1./3.,10000.)[0];
+    require(std::abs(full[0]/gain-1.)<2e-14,"witness power");
+    require(std::abs(full[1]/gain-Complex(0.,-2.))<2e-14,"complex witness cross phase");
+    require(full[2]==Complex(0.,0.) && full[8]==Complex(0.,0.),"coherent cancellation");
+    require(full[3]==std::conj(full[1]),"Hermitian witness covariance");
+    rejects([&]{body_wave_network({1.},b,{{{1.},{1.},{1.}}},2800.,.5,10000.);});
     std::cout<<"Native Newtonian and SGWB qualification passed\n";
 }

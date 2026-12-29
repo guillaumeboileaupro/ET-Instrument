@@ -53,3 +53,27 @@ This covariance describes supplied instrumental couplings, not an overlap reduct
 ## Native ET reference-model qualification
 
 [PR #6 CI 52422250426](https://github.com/guillaumeboileaupro/ET-Instrument/actions/runs/52422250426) and [post-merge CI 52422482055](https://github.com/guillaumeboileaupro/ET-Instrument/actions/runs/52422482055) passed C++20 standalone tests, pybind11 compilation and Python/native parity. The C++ library uses the header from GW-Constants commit 9fe32be. Tested body-wave f^-6 scaling and signed complex phase with independent numerical reference values; Rayleigh attenuation at several depths in 1-100 Hz and phase; SGWB physical tensor normalization, f^-3 scaling and triangular null eigenvector. The Python parity suite compares 1,024 frequencies, three P-wave fractions and four depths. Body-wave relative tolerance 2e-14; Rayleigh relative tolerance 2e-10 plus magnitude-scaled absolute tolerance to handle response zeros; SGWB relative tolerance 2e-14. Invalid grids, negative Omega and out-of-domain reference frequencies rejected. These are bounded mathematical and implementation tests, not measured site covariance or performance qualification. No finite-arm null leakage, xylophone budget, GPU or distributed execution is certified.
+
+### Conditional coherent witness covariance
+
+The native C++ API and explicit Python adapter
+`et_instrument.witness_covariance.newtonian_network` accept latent velocity
+mode factors B[f,w,q] in (m/s)/sqrt(Hz) and a caller-supplied complex
+projection W[f,i,w] into ordered ET1/ET2/ET3. For a common single-mass
+reference power transfer T(f), the strain covariance is
+T(f) W B B^H W^H. Using independent mode factors preserves witness
+correlations, signed cross phase, rank and cancellation; it does not
+assume unrelated scalar sensor ASDs are coherent. Body-wave P fraction,
+density, arm length and Rayleigh depth/gamma are explicit common model
+parameters, not inferred from a site. A common scalar transfer cannot
+model different Rayleigh depths or different local media per witness.
+Independent body/Rayleigh populations can be added only when their latent
+drivers are independent.
+
+C++ contracts one projected mode at a time; it does not allocate a dense
+witness-by-witness covariance. The standalone C++ test compares an exact
+two-witness complex-phase and cancellation example. Python tests separately
+compare direct dense covariance contraction, native/reference phases, PSD
+and domain/shape rejections. STL/Python list conversion is not zero-copy.
+This is a bounded conditional physical-model adapter, not calibrated ET
+environmental noise or a full finite-arm site geometry qualification.

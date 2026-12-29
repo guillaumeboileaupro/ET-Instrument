@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 use et_instrument_kernels::{self as kernel, Error, Geometry, Pair, Positions, SkyTuple, Vector};
+use et_instrument_kernels::frozen_sky::FrozenSkyTransfer;
 use pyo3::{exceptions::PyValueError, prelude::*, types::PyBytes};
 
 fn err(e:Error)->PyErr{PyValueError::new_err(format!("ET finite-arm response: {e:?}"))}
@@ -35,8 +36,34 @@ impl NativeGeometry {
     }
 }
 
+#[pyclass(frozen)]
+struct NativeFrozenSkyTransfer { inner:FrozenSkyTransfer }
+
+#[pymethods]
+impl NativeFrozenSkyTransfer {
+    #[new]
+    #[allow(clippy::too_many_arguments)]
+    fn new(py:Python<'_>,positions:Positions,frequencies:Vec<f64>,sky:Vec<SkyTuple>,
+           null_basis:bool,workers:usize,max_transfer_bytes:usize)->PyResult<Self>{
+        let geometry=Geometry::new(positions).map_err(err)?;
+        let inner=py.allow_threads(||FrozenSkyTransfer::new(&geometry,&frequencies,&sky,
+            null_basis,workers,max_transfer_bytes)).map_err(err)?;
+        Ok(Self{inner})
+    }
+    #[getter]
+    fn transfer_bytes(&self)->usize{self.inner.transfer_bytes()}
+    fn project<'py>(&self,py:Python<'py>,coefficients:&Bound<'_,PyBytes>,
+                    workers:usize,max_projection_bytes:usize)->PyResult<Bound<'py,PyBytes>>{
+        let input=coefficients.as_bytes();
+        let r=py.allow_threads(||self.inner.project(input,workers,
+            max_projection_bytes)).map_err(err)?;
+        packed(py,r.len()*48,r.into_iter().flatten())
+    }
+}
+
 #[pymodule]
 fn et_instrument_rust_native(m:&Bound<'_,PyModule>)->PyResult<()>{
     m.add_class::<NativeGeometry>()?;
+    m.add_class::<NativeFrozenSkyTransfer>()?;
     Ok(())
 }

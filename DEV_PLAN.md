@@ -100,3 +100,14 @@ squaring to avoid cancellation of CSD entries. Require native/Python
 parity, 24x48 to 48x96 sky refinement, deterministic frequency-parallel CPU
 execution and numeric output budget. Record the bounded 0-10 kHz pilot.
 The historical ideal triangle does not establish current optical calibration.
+
+### ETI-03.2d: cached frozen sky contraction
+
+Store one dimensionless complex response per frequency/channel/sky/polarization
+only within an explicit native cache budget. Use ordered sky/polarization
+complex Fourier coefficients already normalized by the source model, with no
+extra solid-angle factor, FFT gain or covariance eigenfactorization. Project
+in native Rust, independently partition frequencies without reordering the
+sky sum, preserve direct null amplitudes and wave phase. Compare against
+independent photon-path quadrature and reject mismatched shape, nonfinite
+values and insufficient native input/output budgets.

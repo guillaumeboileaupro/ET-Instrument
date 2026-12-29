@@ -142,8 +142,7 @@ pub fn directional(geometry:&Geometry, f:&[f64], k:Vector,u:Vector,v:Vector,
     frequency_map(f,workers,max_output_bytes,|hz|geometry.at(hz,k,u,v,basis))
 }
 
-pub fn isotropic(geometry:&Geometry, f:&[f64], sky:&[SkyTuple],
-                 basis:bool,workers:usize,max_output_bytes:usize)->Result<Vec<Matrix>,Error>{
+fn validate_sky(sky:&[SkyTuple])->Result<(),Error>{
     if sky.is_empty() || sky.len()>1_000_000{return Err(Error::Sky);}
     let mut weights=0.0;
     for &(k,u,v,w) in sky {
@@ -156,6 +155,12 @@ pub fn isotropic(geometry:&Geometry, f:&[f64], sky:&[SkyTuple],
     if (weights-4.0*PI).abs()>1e-12+8.0*f64::EPSILON*sky.len() as f64*4.0*PI{
         return Err(Error::Sky);
     }
+    Ok(())
+}
+
+pub fn isotropic(geometry:&Geometry, f:&[f64], sky:&[SkyTuple],
+                 basis:bool,workers:usize,max_output_bytes:usize)->Result<Vec<Matrix>,Error>{
+    validate_sky(sky)?;
     frequency_map(f,workers,max_output_bytes,|hz|{
         let mut c=[[[0.0;2];3];3];
         for &(k,u,v,w) in sky {
@@ -174,6 +179,8 @@ pub fn isotropic(geometry:&Geometry, f:&[f64], sky:&[SkyTuple],
         if c.iter().flatten().flatten().all(|x|x.is_finite()){Ok(c)}else{Err(Error::Numerical)}
     })
 }
+
+pub mod frozen_sky;
 
 #[cfg(test)]
 mod tests{

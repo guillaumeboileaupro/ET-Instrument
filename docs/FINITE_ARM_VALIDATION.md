@@ -141,3 +141,5 @@ The independent test uses explicit unequal arm lengths, arbitrary
 complex plus and cross coefficients and a direct photon-path reference
 sum; native preparation and projection are bit-identical across worker
 counts. Ensemble and observation qualification is owned by ET-Cosmology.
+
+Evidence: [CI 52573425599](https://github.com/guillaumeboileaupro/ET-Instrument/actions/runs/52573425599) passed on commit `c0cf2467fe3ba89e9f023dfc36cb7e2c48052a6a`. CI 52573425599 passed all three jobs. The Rust-response job passed the standalone cache/budget test and all 32 Python tests (C++ checks intentionally skipped in this job), including arbitrary complex coefficient/path-oracle agreement and bitwise preparation/projection worker parity. The integrated ensemble pilot belongs to ET-Cosmology.

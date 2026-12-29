@@ -122,3 +122,22 @@ response, not current site coordinates or optical/readout calibration.
 
 For the energy-density normalization in arXiv:2205.00416v3, use Eq. 11
 and its S0 definition; the normalized overlap is distinct from R.
+
+## Frozen independent sky coefficient contraction
+
+`et_instrument.frozen_sky.FrozenSkyTransfer` caches only the dimensionless
+directional response (frequency, sky node, channel, polarization) and computes
+the explicit complex sum over supplied coefficients in Rust. Input order is
+(frequency, sky node, plus/cross), already physically weighted by the source
+model. No sky weighting, random draw, covariance factorization or FFT gain
+is repeated in ET-Instrument. Direct null-basis amplitudes are evaluated
+before projection. Cache budget: 96 bytes per frequency/node; projection
+budget: input packed bytes plus two output buffers (96 bytes/frequency).
+Caller arrays, Python packing/validation copies and thread stacks are
+outside these numeric limits. Invalid inputs and budget violations fail
+without a Python fallback.
+
+The independent test uses explicit unequal arm lengths, arbitrary
+complex plus and cross coefficients and a direct photon-path reference
+sum; native preparation and projection are bit-identical across worker
+counts. Ensemble and observation qualification is owned by ET-Cosmology.

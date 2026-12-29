@@ -46,7 +46,7 @@ Run `python -m pip install -r requirements-pilot.txt -e ".[spectral]"` and `pyth
 - [x] **ETI-05.1a**: Short independent historical ET-D mirror noise realization pilot, including complex CSD and normalized null; this covers internal spectral normalization only, with source identity limits above.
 - [ ] **ETI-01.2 / ETI-03.2**: Implement and independently test finite-arm and physically separated vertex/beam-splitter response for an explicitly sourced ET geometry. Recover the co-located limit and quantify complex null-channel response versus frequency and direction. Keep ET2026a alternative designs separately identified.
 - [ ] **ETI-02.3**: Assemble calibrated full complex detector covariance from separately identified environmental witness channels, per-test-mass coupling and geometry; validate phases, units and PSD admissibility using independent signal/noise fixtures. Single-mass coupling is not a site covariance.
-- [ ] **ETI-04.3**: Cross-check response-normalized SGWB CSD with the conventions of arXiv:2205.00416v3 Eq. 5 and arXiv:2206.06809; pass zero-signal, long-wavelength and non-identical covariance tests. Do not mix normalized ORF and physical response.
+- [ ] **ETI-04.3**: Cross-check response-normalized SGWB CSD with the conventions of arXiv:2205.00416v3 Eq. 11 and arXiv:2206.06809; pass zero-signal, long-wavelength and non-identical covariance tests. Do not mix normalized ORF and physical response.
 - [ ] **ETI-05.1b**: Make calibrated strain ensembles available through GW-Core provenance metadata, with curve/source identities, channel and geometry version, band and segment window. Supply distinct noise-only, signal-only and mixed inputs for ET-Classical; separate illustrative correlation experiments from measured site evidence.
 
 ## Native-first architecture correction
@@ -64,6 +64,8 @@ Evidence: [CI 52483203590](https://github.com/guillaumeboileaupro/ET-Instrument/
 
 ### Finite-arm geometric response
 
-- [ ] **ETI-01.2a / ETI-03.2a**: Qualify the Rust bare-Michelson round-trip model on the explicit historical ideal triangle and unequal-arm fixtures. Shared GW-Core sky/frame, physical total-strain response and distinct normalized overlap; verify direct path integrals, angular refinement, cyclic low-frequency limit, direct null leakage, translation and polarization invariance, worker parity and bounded numeric output.
+- [x] **ETI-01.2a / ETI-03.2a**: Qualify the Rust bare-Michelson round-trip model on the explicit historical ideal triangle and unequal-arm fixtures. Shared GW-Core sky/frame, physical total-strain response and distinct normalized overlap; verify direct path integrals, angular refinement, cyclic low-frequency limit, direct null leakage, translation and polarization invariance, worker parity and bounded numeric output.
+Evidence: [CI 52542268625](https://github.com/guillaumeboileaupro/ET-Instrument/actions/runs/52542268625), all three jobs passed, native path oracle maximum auto-scaled error 5.634e-15, sky refinement maximum 1.879e-14, bitwise 1/4-worker parity. See [measurements and limitations](docs/FINITE_ARM_VALIDATION.md). Parent geometry/response and optical/site qualification remain open.
+
 - [ ] **ETI-03.2b**: Independently qualify actual optical cavity, readout/calibration and site geometry for each historical/current ET configuration. Do not equate ideal fractional-arm light-time response with calibrated ET HF/LF data.
 - [ ] **ETI-03.2c / ETI-04.3a**: Use the finite-arm physical response and pinned GW-Cosmology total-strain model in ET-Cosmology, without using the normalized ORF as a detector power transfer. Measure signal-only and mixed CSD, including direct null-channel power.

@@ -89,3 +89,36 @@ reference implementation.
 
 The checks do not qualify an actual site, complete optical/readout response,
 GPU or distributed execution, calibrated noise, or stochastic inference.
+
+## Bounded measured evidence - 2026-12-29
+
+[Repository checks 52542268625](https://github.com/guillaumeboileaupro/ET-Instrument/actions/runs/52542268625)
+passed on PR head `9f74ffd6ac810c05d252da6489e2d62fd64380d1` (all
+three jobs: Python/reference, independent C++ and native Rust).
+The 10-frequency ideal-triangle fixture used 1,152 and 4,608 sky
+directions. Max auto-scaled path-integral oracle discrepancy 5.634e-15;
+max angular refinement discrepancy 1.879e-14. One/four-worker arrays
+were bit-identical. Direct N amplitude was transformed before forming
+the spectral power.
+
+| Frequency (Hz) | N power / (D12 + D123 power) |
+| ---: | ---: |
+| 1 | 2.33557e-26 |
+| 10 | 2.33557e-20 |
+| 100 | 2.33574e-14 |
+| 300 | 1.70374e-11 |
+| 1000 | 2.35268e-8 |
+| 3000 | 1.82054e-5 |
+| 10000 | 6.11003e-2 |
+
+At DC and 0.1 Hz the direct null powers are at or near the squared
+binary64 cancellation floor; no relative precision claim at those
+frequencies. One/four-worker coarse native calls (including Python
+adapter) took 0.00827/0.00457 s; whole pilot 0.218 s, peak process RSS
+55,960 KiB, output+serialization 2,880 bytes. These are bounded single
+runs, not general scaling measurements. Geometry and both sky digests
+are in the CI log. The result qualifies only the static ideal geometric
+response, not current site coordinates or optical/readout calibration.
+
+For the energy-density normalization in arXiv:2205.00416v3, use Eq. 11
+and its S0 definition; the normalized overlap is distinct from R.
